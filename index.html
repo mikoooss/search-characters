@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(to bottom right, orange, violet);
+        font-family: sans-serif;
+        color: white;
+    }
+    main {
+        display: flex;
+        flex-direction: column;
+        background-color: black;
+        padding: 50px;
+        border-radius: 5px;
+        box-shadow: 0 0 20px -5px black;
+        width: 50%;
+        gap: 20px;
+    }
+    .input-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .hero-text {
+        color: red;
+        margin: 0;
+    }
+    .super-text {
+        color: white;
+        margin: 0;
+    }
+    input {
+        background-color: transparent;
+        border: none;
+        outline: none;
+        color: white;
+        width: 100%;
+    }
+    .in {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 0.5px solid white;
+        padding: 14px;
+        border-radius: 50px;
+        width: 50%;
+    }
+    .search-icon {
+        cursor: pointer;
+        width: 20px;
+        transition: 0.2s ease;
+
+        &:hover {
+            transition: 0.2s ease;
+            opacity: 0.8;
+        }
+    }
+    .p {
+        display: flex;
+    }
+    .container {
+        display: flex;
+        gap: 50px;
+    }
+    nav {
+        display: flex;
+        color: white;
+        text-transform: uppercase;
+        font-size: 15px;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        border-bottom: 1px solid gray;
+    }
+    .result-image {
+        width: 40%;
+        object-fit: cover;
+    }
+    .stats-texts {
+        display: flex;
+        flex-direction: column;
+    }
+    .stats-text {
+        display: flex;
+        justify-content: space-between;
+        text-transform: uppercase;
+    }
+    .stat-text {
+        color: gray;
+    }
+    .stat-num {
+        color: rgb(255, 198, 112);
+    }
+    .stats {
+        width: 60%;
+    }
+    .power, .bio, .apper, .connec {
+        margin: 0;
+        padding-bottom: 10px;
+        cursor: pointer;
+    }
+    .fade {
+        border-bottom: 2px solid rgb(255, 198, 112);
+    }
+    h2 {
+        text-transform: uppercase;
+        letter-spacing: 0.3rem;
+    }
+</style>
+<body>
+    <main>
+        <div class="input-container">
+            <div class="p">
+                <h3 class="super-text">Super<h3 class="hero-text">Hero</h3></h3>
+            </div>
+            <div class="in">
+                <input type="text" placeholder="Enter a movie..">
+                <img src="images/icons8-search-50 (3).png" class="search-icon">
+            </div>
+        </div>
+        <div class="container">
+        </div>
+    </main>
+    <script>
+        const searchBtn = document.querySelector('.search-icon')
+        const url = 'https://www.superheroapi.com/api.php/727054372039115/search/'
+        const input = document.querySelector('input')
+        const container = document.querySelector('.container')
+        let hero = null
+
+
+        async function getCharacter() {
+            const userMovie = input.value.trim()
+            const data = await fetch(url + userMovie)
+            const response = await data.json()
+            hero = response.results[0]
+            console.log(response.results)
+            const statsTexts = document.querySelector('.stats-texts')
+
+            container.innerHTML = `
+            <img src="${response.results[0].image.url}" class="result-image">
+            <div class="stats">
+                <h2>${response.results[0].name}</h2>
+                <nav>
+                    <p class="power fade">Powerstats</p>
+                    <p class="bio">Biography</p>
+                    <p class="apper">Apperance</p>
+                    <p class="connec">Connections</p>
+                </nav>
+                <div class="stats-texts">
+                    <div class="stats-text">
+                        <p class="stat-text">Intelligence</p>
+                        <p class="stat-num">${response.results[0].powerstats.intelligence}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Strength</p>
+                        <p class="stat-num">${response.results[0].powerstats.strength}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Speed</p>
+                        <p class="stat-num">${response.results[0].powerstats.intelligence}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Durability</p>
+                        <p class="stat-num">${response.results[0].powerstats.durability}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Power</p>
+                        <p class="stat-num">${response.results[0].powerstats.power}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Combat</p>
+                        <p class="stat-num">${response.results[0].powerstats.combat}</p>
+                    </div>
+                </div>
+            </div>
+            `
+            const resultImage = document.querySelector('.result-image')
+            const power = document.querySelector('.power')
+            const bio = document.querySelector('.bio')
+            const apper = document.querySelector('.apper')
+            const connec = document.querySelector('.connec')
+        }
+
+        container.addEventListener('click', function(e) {
+                if (e.target.classList.contains('power')) {
+                    container.innerHTML = `
+                <img src="${hero.image.url}" class="result-image">
+                <div class="stats">
+                <h2>${hero.name}</h2>
+                <nav>
+                    <p class="power fade">Powerstats</p>
+                    <p class="bio">Biography</p>
+                    <p class="apper">Apperance</p>
+                    <p class="connec">Connections</p>
+                </nav>
+                <div class="stats-texts">
+                    <div class="stats-text">
+                        <p class="stat-text">Intelligence</p>
+                        <p class="stat-num">${hero.powerstats.intelligence}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Strength</p>
+                        <p class="stat-num">${hero.powerstats.strength}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Speed</p>
+                        <p class="stat-num">${hero.powerstats.intelligence}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Durability</p>
+                        <p class="stat-num">${hero.powerstats.durability}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Power</p>
+                        <p class="stat-num">${hero.powerstats.power}</p>
+                    </div>
+                    <div class="stats-text">
+                        <p class="stat-text">Combat</p>
+                        <p class="stat-num">${hero.powerstats.combat}</p>
+                    </div>
+                </div>
+                `
+                }
+                if (e.target.classList.contains('bio')) {
+                    container.innerHTML = `
+                <img src="${hero.image.url}" class="result-image">
+                <div class="stats">
+                    <h2>${hero.name}</h2>
+                    <nav>
+                        <p class="power">Powerstats</p>
+                        <p class="bio fade">Biography</p>
+                        <p class="apper">Apperance</p>
+                        <p class="connec">Connections</p>
+                    </nav>
+                    <div class="stats-texts">
+                        <div class="stats-text">
+                            <p class="stat-text">Alignment</p>
+                            <p class="stat-num">${hero.biography.alignment}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Alter egos</p>
+                            <p class="stat-num">${hero.biography["alter-egos"]}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">First appearance</p>
+                            <p class="stat-num">${hero.biography["first-appearance"]}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Full name</p>
+                            <p class="stat-num">${hero.biography["full-name"]}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Place of birth</p>
+                            <p class="stat-num">${hero.biography["place-of-birth"]}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Publisher</p>
+                            <p class="stat-num">${hero.biography.publisher}</p>
+                        </div>
+                    </div>
+                </div>
+                `
+                }
+                if (e.target.classList.contains('apper')) {
+                    container.innerHTML = `
+                <img src="${hero.image.url}" class="result-image">
+                <div class="stats">
+                    <h2>${hero.name}</h2>
+                    <nav>
+                        <p class="power">Powerstats</p>
+                        <p class="bio">Biography</p>
+                        <p class="apper fade">Apperance</p>
+                        <p class="connec">Connections</p>
+                    </nav>
+                    <div class="stats-texts">
+                        <div class="stats-text">
+                            <p class="stat-text">Eye color</p>
+                            <p class="stat-num">${hero.appearance["eye-color"]}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Gender</p>
+                            <p class="stat-num">${hero.appearance.gender}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Hair color</p>
+                            <p class="stat-num">${hero.appearance["hair-color"]}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Height</p>
+                            <p class="stat-num">${hero.appearance.height[1]}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Race</p>
+                            <p class="stat-num">${hero.appearance.race}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Weight</p>
+                            <p class="stat-num">${hero.appearance.weight[1]}</p>
+                        </div>
+                    </div>
+                </div>
+                `
+                }
+                if (e.target.classList.contains('connec')) {
+                    container.innerHTML = `
+                <img src="${hero.image.url}" class="result-image">
+                <div class="stats">
+                    <h2>${hero.name}</h2>
+                    <nav>
+                        <p class="power">Powerstats</p>
+                        <p class="bio">Biography</p>
+                        <p class="apper">Apperance</p>
+                        <p class="connec fade">Connections</p>
+                    </nav>
+                    <div class="stats-texts">
+                        <div class="stats-text">
+                            <p class="stat-text">Group affiliation</p>
+                            <p class="stat-num">${hero.connections["group-affiliation"]}</p>
+                        </div>
+                        <div class="stats-text">
+                            <p class="stat-text">Relatives</p>
+                            <p class="stat-num">${hero.connections.relatives}</p>
+                        </div>
+                    </div>
+                </div>
+                `
+                }
+            })
+
+        searchBtn.addEventListener('click', getCharacter)
+    </script>
+</body>
+</html>
